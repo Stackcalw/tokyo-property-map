@@ -25,7 +25,7 @@ h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.35; margin:
 
 header { padding: 22px 0 8px; }
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
-.kicker { font-size: .95rem; color: var(--soft); letter-spacing: .08em; }
+.kicker { font-size: 1rem; color: var(--soft); letter-spacing: .08em; }
 h1 { font-size: 2rem; }
 h1 span { display: inline-block; }
 .lang { display: inline-flex; border: 2px solid var(--navy); border-radius: 10px; overflow: hidden; flex: none; }
@@ -47,13 +47,13 @@ h1 span { display: inline-block; }
 .picker button:focus-visible, .lang button:focus-visible, .card:focus-visible, .gmaps:focus-visible { outline: 4px solid #e0a100; outline-offset: 2px; }
 .explain { margin: 16px 0 0; padding: 14px 18px; background: var(--wash); border-radius: 12px; }
 .explain p { margin: 0; }
-.explain .small { margin-top: .5em; font-size: .95rem; color: var(--soft); }
+.explain .small { margin-top: .5em; font-size: 1rem; color: var(--soft); }
 
 main { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-bottom: 40px; }
 .mapbox { position: sticky; top: 12px; }
 #map { height: calc(100vh - 24px); min-height: 420px; border: 1px solid var(--line); border-radius: 14px; background: #e8e4da; z-index: 0; }
 .listhead { font-size: 1.25rem; margin: 2px 0 4px; }
-.hint { margin: 0 0 14px; color: var(--soft); font-size: .95rem; }
+.hint { margin: 0 0 14px; color: var(--soft); font-size: 1rem; }
 #list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; cursor: pointer; scroll-margin-top: 12px; }
 .card:hover { border-color: var(--navy); }
@@ -66,22 +66,22 @@ main { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); g
 .what { margin: 2px 0 0; color: var(--soft); }
 .why { margin: 12px 0; }
 .money { background: var(--wash); border-radius: 10px; padding: 10px 14px; }
-.money .label { display: block; font-size: .95rem; color: var(--soft); line-height: 1.5; }
+.money .label { display: block; font-size: 1rem; color: var(--soft); line-height: 1.5; }
 .money .amount { display: block; font-family: var(--serif); font-size: 1.5rem; font-weight: 600; line-height: 1.4; }
 .foot { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin-top: 14px; }
-.score { color: var(--soft); font-size: .95rem; }
+.score { color: var(--soft); font-size: 1rem; }
 .gmaps { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 18px; border: 2px solid var(--navy); border-radius: 10px; background: var(--card); color: var(--navy); font-weight: 700; text-decoration: none; }
 .gmaps:hover { background: var(--navy); color: #fff; }
 
 .pin { width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); font: 700 15px/30px var(--sans); text-align: center; }
 .pin.on { background: var(--red); transform: scale(1.3); }
-.leaflet-container { font-family: var(--sans); font-size: 16px; }
-.leaflet-popup-content { margin: 12px 16px; font-size: 17px; line-height: 1.5; }
-.leaflet-popup-content b { font-family: var(--serif); font-size: 18px; }
+.leaflet-container { font-family: var(--sans); font-size: 18px; }
+.leaflet-popup-content { margin: 12px 16px; font-size: 18px; line-height: 1.5; }
+.leaflet-popup-content b { font-family: var(--serif); font-size: 19px; }
 .leaflet-touch .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; font-size: 24px; }
 .leaflet-control-attribution { font-size: 12px; }
 
-footer { border-top: 1px solid var(--line); padding: 26px 0 50px; color: var(--soft); font-size: .95rem; }
+footer { border-top: 1px solid var(--line); padding: 26px 0 50px; color: var(--soft); font-size: 1rem; }
 footer h2 { font-size: 1.1rem; color: var(--ink); margin-bottom: 8px; }
 footer ul { margin: 0 0 14px; padding-left: 1.3em; }
 footer p { margin: 0 0 .6em; max-width: 50em; }
@@ -379,7 +379,7 @@ footer p { margin: 0 0 .6em; max-width: 50em; }
       m.setZIndexOffset(100000);
     }
     if (from === 'card' && map) {
-      map.flyTo([r.la, r.lo], Math.max(map.getZoom(), 17), { duration: 0.9 });
+      map.flyTo([r.la, r.lo], Math.max(map.getZoom(), 16), { duration: 0.9 });
       if (m) m.openPopup();
       if (window.matchMedia('(min-width: 900px)').matches) {
         var box = $('map').getBoundingClientRect();

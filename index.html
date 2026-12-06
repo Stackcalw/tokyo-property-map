@@ -73,7 +73,7 @@ main { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); g
 .gmaps { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 18px; border: 2px solid var(--navy); border-radius: 10px; background: var(--card); color: var(--navy); font-weight: 700; text-decoration: none; }
 .gmaps:hover { background: var(--navy); color: #fff; }
 
-.pin { width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); font: 700 15px/30px var(--sans); text-align: center; }
+.pin { width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: #fff; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); font: 700 18px/36px var(--sans); text-align: center; }
 .pin.on { background: var(--red); transform: scale(1.3); }
 .leaflet-container { font-family: var(--sans); font-size: 18px; }
 .leaflet-popup-content { margin: 12px 16px; font-size: 18px; line-height: 1.5; }
@@ -354,7 +354,7 @@ footer p { margin: 0 0 .6em; max-width: 50em; }
     var pts = [];
     rows().slice().reverse().forEach(function (r) {   // draw #1 last so it sits on top
       var m = L.marker([r.la, r.lo], {
-        icon: L.divIcon({ className: '', html: '<div class="pin" data-pin="' + r.n + '">' + r.n + '</div>', iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -16] }),
+        icon: L.divIcon({ className: '', html: '<div class="pin" data-pin="' + r.n + '">' + r.n + '</div>', iconSize: [40, 40], iconAnchor: [20, 20], popupAnchor: [0, -20] }),
         keyboard: false, zIndexOffset: (data.top_n - r.n) * 10
       });
       m.bindPopup(popupHtml(r), { autoPan: false });

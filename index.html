@@ -44,6 +44,7 @@ h1 span { display: inline-block; }
 #scores { grid-template-columns: repeat(4, 1fr); }
 .picker button { font: inherit; font-size: 1.05rem; line-height: 1.4; min-height: 60px; padding: 10px 12px; border: 2px solid var(--navy); border-radius: 12px; background: var(--card); color: var(--navy); cursor: pointer; }
 .picker button[aria-pressed="true"] { background: var(--navy); color: #fff; font-weight: 700; }
+html[lang="ja"] .picker button { word-break: keep-all; overflow-wrap: anywhere; }
 .picker button:focus-visible, .lang button:focus-visible, .card:focus-visible, .gmaps:focus-visible { outline: 4px solid #e0a100; outline-offset: 2px; }
 .explain { margin: 16px 0 0; padding: 14px 18px; background: var(--wash); border-radius: 12px; }
 .explain p { margin: 0; }
@@ -95,7 +96,7 @@ footer p { margin: 0 0 .6em; max-width: 50em; }
   .topbar { justify-content: flex-end; }
   .controls { padding: 16px 14px; }
   #scores { grid-template-columns: repeat(2, 1fr); }
-  .picker button { font-size: 1rem; padding: 8px 6px; }
+  .picker button { font-size: 1rem; padding: 8px 4px; }
   main { display: block; }
   .mapbox { top: 0; z-index: 5; margin: 0 -14px 16px; background: var(--paper); padding-bottom: 6px; }
   #map { height: 42vh; min-height: 260px; border-radius: 0; border-left: 0; border-right: 0; }
@@ -185,22 +186,22 @@ footer p { margin: 0 0 .6em; max-width: 50em; }
       loadErr: 'データを読み込めませんでした。少し時間をおいて、もう一度ページを開いてください。',
       scores: {
         off_market: {
-          label: '売りに出そうな物件',
+          label: '売りに出そうな|物件',
           explain: '立地や広さのわりに、小さく古い建物しか建っていない(または何も建っていない)土地で、持ち主が手放す可能性が比較的高そうな場所です。',
           note: '金額は、まだ使われていない床面積を近くの地価公示から換算した目安です。実際に売りに出ているわけではなく、持ち主の考えは分かりません。'
         },
         distressed: {
-          label: '老朽・建て替え候補',
+          label: '老朽・|建て替え候補',
           explain: '耐震性に不安があると公表されている建物や、今の決まりでは同じ造りで建て替えられない古い木造など、建て替えが課題になりそうな場所です。',
           note: '耐震診断のリストは古い場合があり、すでに解体や建て替えが進んでいる建物もあります。建物ごとの空室の有無は公開データでは分からないため、使っていません。'
         },
         hidden_revenue: {
-          label: '隠れた収益(空き地・駐車場)',
+          label: '隠れた収益:|空き地・駐車場',
           explain: '空き地や平面の駐車場を、立体の駐車場やEV(電気自動車)の充電拠点として使うと、収入が大きくなりそうな場所です。',
           note: '金額は「1台分あたり年30万円」という仮定で並べるための数字で、建設費や借入の費用は引いていません。実際の収入ではありません。'
         },
         hidden_revenue_buildings: {
-          label: '隠れた収益(建物の屋上)',
+          label: '隠れた収益:|建物の屋上',
           explain: '屋上の太陽光パネル、広告看板、携帯電話のアンテナなど、今ある建物にあとから足せる収入が大きそうな場所です。',
           note: '屋上の広さは建物の形からの推計です。看板やアンテナを置けるかどうかは、条例や事業者の判断で変わります。'
         }
@@ -312,7 +313,7 @@ footer p { margin: 0 0 .6em; max-width: 50em; }
       return '<button type="button" data-ward="' + w.id + '" aria-pressed="' + (w.id === state.ward) + '">' + esc(wardName(w)) + '</button>';
     }).join('');
     $('scores').innerHTML = SCORE_KEYS.map(function (k) {
-      return '<button type="button" data-score="' + k + '" aria-pressed="' + (k === state.score) + '">' + esc(t.scores[k].label) + '</button>';
+      return '<button type="button" data-score="' + k + '" aria-pressed="' + (k === state.score) + '">' + esc(t.scores[k].label).replace('|', '<wbr>') + '</button>';
     }).join('');
     $('sources').innerHTML = t.sources.map(function (s) {
       return '<li><a href="' + s[1] + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a></li>';
@@ -325,7 +326,7 @@ footer p { margin: 0 0 .6em; max-width: 50em; }
     var ward = data.wards.filter(function (w) { return w.id === state.ward; })[0];
     $('explain').textContent = sc.explain;
     $('explainNote').textContent = sc.note;
-    $('listhead').textContent = fill(t.listhead, { ward: wardName(ward), score: sc.label, n: data.top_n });
+    $('listhead').textContent = fill(t.listhead, { ward: wardName(ward), score: sc.label.replace('|', ''), n: data.top_n });
     $('list').innerHTML = rows().map(function (r) {
       var gm = 'https://www.google.com/maps/search/?api=1&query=' + r.la + ',' + r.lo;
       return '<li class="card" id="card-' + r.n + '" data-n="' + r.n + '" tabindex="0" role="button">' +
